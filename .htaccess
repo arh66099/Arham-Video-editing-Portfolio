@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "(auth|messages)\.json$">
+Require all denied
+</FilesMatch>
