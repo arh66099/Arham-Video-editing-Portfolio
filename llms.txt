@@ -19,11 +19,11 @@
 - Reply time: within one business day
 
 ## Pages
-- [Home](https://YOURDOMAIN.COM/): overview, services, featured work, reviews and FAQ
-- [YouTube video editor](https://YOURDOMAIN.COM/youtube-video-editor.html): long form YouTube editing, pricing and FAQ
-- [Social media video editor](https://YOURDOMAIN.COM/social-media-video-editor.html): Reels, Shorts and TikTok editing, pricing and FAQ
-- [Services and pricing](https://YOURDOMAIN.COM/services.html)
-- [Portfolio](https://YOURDOMAIN.COM/portfolio.html): sample YouTube and short form videos
-- [Client reviews](https://YOURDOMAIN.COM/testimonials.html)
-- [About Arham](https://YOURDOMAIN.COM/about.html)
-- [Contact and hire](https://YOURDOMAIN.COM/contact.html)
+- [Home](https://arhamportfolio.com/): overview, services, featured work, reviews and FAQ
+- [YouTube video editor](https://arhamportfolio.com/youtube-video-editor.html): long form YouTube editing, pricing and FAQ
+- [Social media video editor](https://arhamportfolio.com/social-media-video-editor.html): Reels, Shorts and TikTok editing, pricing and FAQ
+- [Services and pricing](https://arhamportfolio.com/services.html)
+- [Portfolio](https://arhamportfolio.com/portfolio.html): sample YouTube and short form videos
+- [Client reviews](https://arhamportfolio.com/testimonials.html)
+- [About Arham](https://arhamportfolio.com/about.html)
+- [Contact and hire](https://arhamportfolio.com/contact.html)
