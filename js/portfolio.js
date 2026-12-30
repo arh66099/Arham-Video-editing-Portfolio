@@ -1,6 +1,6 @@
 (function(){
 /* Project data lives here so the Admin Panel can replace it later */
-var CATS={long:"YouTube Long-Form",short:"Short-Form Reels"};
+var CATS={long:"YouTube Long Form",short:"Short Form Reels"};
 var G=window.Core.G;
 function bg(p){var g='linear-gradient(135deg,'+p.g[0]+','+p.g[1]+')';return p.img?'url('+p.img+') center/cover,'+g:g}
 var P=(SITE.projects||[]).map(function(p,i){return{c:p.cat,t:p.title||'',r:p.role||'',n:p.notes||'',m:p.meta?{Details:p.meta}:{},g:G[i%G.length],img:p.img,video:p.video}});

@@ -16,6 +16,16 @@ function log(d,status){
  if(window.SITEMODE==='server')fetch('api.php?a=submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)}).catch(function(){});
  else try{var a=JSON.parse(localStorage.getItem('arham_messages')||'[]');a.unshift(m);localStorage.setItem('arham_messages',JSON.stringify(a.slice(0,200)))}catch(e){}
 }
+function sendFS(d){
+ var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},15000);
+ return fetch('https://formsubmit.co/ajax/'+encodeURIComponent(mail()),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl.signal,
+  body:JSON.stringify({name:d.name,email:d.email,project_type:d.type,budget:d.budget,message:d.body,_subject:'New project enquiry: '+d.type,_template:'table',_captcha:'false',_honey:''})})
+ .then(function(r){clearTimeout(t);return r.json().catch(function(){return{}}).then(function(j){
+   var ok=r.status===200&&String(j.success)==='true';
+   if(ok&&/activat/i.test(j.message||'')){var e=new Error('One last step: FormSubmit just sent an activation email to '+mail()+'. Open it, click Activate, then press Send message again.');e.activation=true;throw e}
+   if(!ok)throw new Error(j.message||('The form service replied with status '+r.status+'.'))})})
+ .catch(function(e){clearTimeout(t);if(e.name==='AbortError')throw new Error('The request timed out.');if(e instanceof TypeError)throw new Error('Could not reach the form service. Check your internet connection.');throw e})
+}
 function sendPhp(d){return fetch('api.php?a=contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(r.status===200&&j.ok)return;throw new Error(j.err||'The server could not send the email.')})}).catch(function(e){if(e instanceof TypeError)throw new Error('Could not reach the server.');throw e})}
 function send(url,d){
  var subject='New project enquiry: '+d.type,ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},15000);
@@ -37,12 +47,13 @@ f.addEventListener('submit',function(e){
  var d={name:v.get('name').trim(),email:v.get('email').trim(),type:v.get('type'),budget:v.get('budget'),message:v.get('message').trim()};
  d.body='Name: '+d.name+'\nEmail (reply to this): '+d.email+'\nProject type: '+d.type+'\nBudget: '+d.budget+'\n\n'+d.message;
  var url=ep(),php=!url&&window.SITEMODE==='server';
- if(!url&&!php){fail("This preview can't send email. Once the site is on your hosting it sends automatically (or add a Formspree link / Web3Forms key in the Admin Panel). For now, email me at "+mail()+'.');return}
  err.hidden=true;busy(true);
- (php?sendPhp(d):send(url,d)).then(function(){
+ /* 1) your own Formspree / Web3Forms key  2) your PHP hosting  3) FormSubmit (works on any hosting, no key) */
+ var job=url?send(url,d):(php?sendPhp(d).catch(function(){return sendFS(d)}):sendFS(d));
+ job.then(function(){
    if(!php)log(d,'sent');busy(false);f.reset();f.hidden=true;th.hidden=false;
  }).catch(function(x){
-   if(!php)log(d,'failed');busy(false);fail('Sorry, your message could not be sent. '+String(x.message).replace(/\.?$/,'.')+' Please try again, or email me at '+mail()+'.');
+   if(!php)log(d,'failed');busy(false);if(x.activation){fail(x.message);return}fail('Sorry, your message could not be sent. '+String(x.message).replace(/\.?$/,'.')+' Please try again, or email me at '+mail()+'.');
  });
 });
 document.getElementById('again').onclick=function(){f.reset();th.hidden=true;f.hidden=false;err.hidden=true};

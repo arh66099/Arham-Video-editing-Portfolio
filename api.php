@@ -45,6 +45,14 @@ if($a==='contact'){
   file_put_contents($mf,json_encode(array_slice($all,0,500)),LOCK_EX);
   out(['ok'=>$ok,'err'=>$ok?'':'Your hosting did not accept the email.'],$ok?200:500);
 }
+if($a==='setdomain'){
+  need();$new=rtrim(trim((string)($in['domain']??'')),'/');
+  if(!preg_match('#^https://[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$#i',$new))out(['ok'=>false,'err'=>'Enter your address like https://www.yoursite.com'],400);
+  $df="$dir/domain.txt";$old=file_exists($df)?trim(file_get_contents($df)):'https://YOURDOMAIN.COM';
+  $files=array_merge(glob(__DIR__.'/*.html')?:[],[__DIR__.'/sitemap.xml',__DIR__.'/robots.txt',__DIR__.'/llms.txt']);$n=0;
+  foreach($files as $f){if(!is_file($f))continue;$t=file_get_contents($f);if($t===false||strpos($t,$old)===false)continue;if(@file_put_contents($f,str_replace($old,$new,$t),LOCK_EX)!==false)$n++;}
+  file_put_contents($df,$new);out(['ok'=>true,'files'=>$n,'domain'=>$new]);
+}
 if($a==='logout'){session_destroy();out(['ok'=>true]);}
 if($a==='save'){
   need();$raw=file_get_contents('php://input');

@@ -19,9 +19,11 @@ function build(){
   /* black & white portrait, rendered once */
   base=document.createElement('canvas');base.width=Math.max(1,Math.round(rw*dpr));base.height=Math.max(1,Math.round(rh*dpr));
   var bx=base.getContext('2d');bx.drawImage(img,0,0,base.width,base.height);
-  var id=bx.getImageData(0,0,base.width,base.height),d=id.data;
-  for(var i=0;i<d.length;i+=4){var l=.299*d[i]+.587*d[i+1]+.114*d[i+2];l=(l-128)*1.08+128;d[i]=d[i+1]=d[i+2]=l<0?0:l>255?255:l}
-  bx.putImageData(id,0,0);
+  if(document.documentElement.dataset.bw!=='0'){
+   var id=bx.getImageData(0,0,base.width,base.height),d=id.data;
+   for(var i=0;i<d.length;i+=4){var l=.299*d[i]+.587*d[i+1]+.114*d[i+2];l=(l-128)*1.08+128;d[i]=d[i+1]=d[i+2]=l<0?0:l>255?255:l}
+   bx.putImageData(id,0,0);
+  }
   bx.globalCompositeOperation='destination-in';
   var g=bx.createLinearGradient(0,0,0,base.height);g.addColorStop(0,'#000');g.addColorStop(.8,'#000');g.addColorStop(1,'rgba(0,0,0,0)');
   bx.fillStyle=g;bx.fillRect(0,0,base.width,base.height);
@@ -31,7 +33,7 @@ function build(){
   sx.drawImage(base,0,0,cols,rows);var sd=sx.getImageData(0,0,cols,rows).data,max=cols*rows;
   X0=new Float32Array(max);Y0=new Float32Array(max);DX=new Float32Array(max);DY=new Float32Array(max);DL=new Float32Array(max);WB=new Float32Array(max);PS=new Float32Array(max);AL=new Float32Array(max);DR=new Float32Array(max);OP=new Float32Array(max);
   PX=new Float32Array(max);PY=new Float32Array(max);PR=new Float32Array(max);PA=new Float32Array(max);PH=new Float32Array(max);LV=new Uint8Array(max);COV=step*.74;
-  var KS=step/5.5,lists=[[],[],[],[],[],[],[],[]],spread=Math.min(W,1000)*.5;N=0;
+  var KS=step/5.5,lists={},spread=Math.min(W,1000)*.5;N=0;
   for(var j=0;j<rows;j++)for(var k=0;k<cols;k++){
    var o=(j*cols+k)*4,a=sd[o+3];if(a<24)continue;
    X0[N]=rx+(k+.5+(Math.random()-.5)*.9)*step;Y0[N]=ry+(j+.5+(Math.random()-.5)*.9)*step;
@@ -40,9 +42,9 @@ function build(){
    DL[N]=Math.random()*.4;WB[N]=4+Math.random()*16;PS[N]=Math.random()*6.283;AL[N]=a/255;
    /* natural variation: mostly ultra-fine specks, some medium dots, a few larger soft dots */
    var rr=Math.random();DR[N]=(rr<.55?.45+Math.random()*.6:rr<.9?1.1+Math.random()*.9:2.1+Math.random()*1.3)*KS;OP[N]=.5+Math.random()*.5;
-   lists[Math.min(7,sd[o]>>5)].push(N);N++;
+   var ck=((sd[o]/43)|0)*36+((sd[o+1]/43)|0)*6+((sd[o+2]/43)|0);(lists[ck]||(lists[ck]=[])).push(N);N++;
   }
-  buckets=lists.map(function(l,i){return{v:i*32+16,idx:Int32Array.from(l)}});
+  buckets=Object.keys(lists).map(function(k){k=+k;return{v:'rgb('+((k/36|0)*43+21)+','+(((k/6)|0)%6*43+21)+','+(k%6*43+21)+')',idx:Int32Array.from(lists[k])}});
   hero.classList.add('ready');hero.classList.remove('fallback');ready=true;last=-1;onScroll(true);kick();
  }catch(e){ready=false;hero.classList.remove('ready');hero.classList.add('fallback')}
 }
@@ -62,7 +64,7 @@ function render(p){
   PA[n]=al;LV[n]=(al<.02||PR[n]<.15)?255:Math.min(5,(al*6)|0);
  }
  /* pass 2: round dots, batched per grey tone and opacity level (arc paths, one fill each) */
- for(var b=0;b<buckets.length;b++){var B=buckets[b],ix=B.idx,m=ix.length;if(!m)continue;var col='rgb('+B.v+','+B.v+','+B.v+')';ctx.fillStyle=col;
+ for(var b=0;b<buckets.length;b++){var B=buckets[b],ix=B.idx,m=ix.length;if(!m)continue;ctx.fillStyle=B.v;
   /* soft feathered halo for small dots that have drifted away from the portrait */
   ctx.globalAlpha=.1;ctx.beginPath();var any=false;
   for(var q=0;q<m;q++){n=ix[q];if(LV[n]===255||PH[n]<.4||PR[n]>2.4)continue;ctx.moveTo(PX[n]+PR[n]*2.4,PY[n]);ctx.arc(PX[n],PY[n],PR[n]*2.4,0,TAU);any=true}

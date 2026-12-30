@@ -15,3 +15,9 @@ Send yourself a test message from the Contact page. Copies of messages also appe
 
 NO KEY NEEDED ON PHP HOSTING
 If you do not set a Formspree link or Web3Forms key, the form emails arh682902@gmail.com through your hosting automatically (the website must be uploaded online; it cannot send when you open the files on your own computer). Check the Spam folder for the first message. If you want better delivery, use Formspree or Web3Forms as explained above.
+
+CONTACT FORM WITH NO SETUP (works on GitHub Pages and any hosting)
+If you have no Formspree/Web3Forms key and no PHP, the form sends through FormSubmit automatically.
+The FIRST time anyone submits it, FormSubmit emails an activation link to arh682902@gmail.com. Open that email and click "Activate form", then send a test message again. After that every message arrives in your Gmail (check Spam too).
+
+SEO: after uploading, follow SEO-CHECKLIST.txt (set your website address in Admin Panel > SEO & search, then submit sitemap.xml in Google Search Console).

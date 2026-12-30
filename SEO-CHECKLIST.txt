@@ -1,0 +1,14 @@
+SEO CHECKLIST FOR ARHAM (do these after the site is online)
+
+1. DOMAIN: connect your own domain (for example arhamedits.com) to your hosting. Turn on HTTPS (free SSL in cPanel).
+2. SET YOUR ADDRESS: log in to admin.html > "SEO & search" > type your address (https://www.yoursite.com) > "Apply my website address".
+   This replaces https://YOURDOMAIN.COM in every page, sitemap.xml, robots.txt and llms.txt. (No PHP? Send the address to Claude and ask for a rebuilt zip.)
+3. GOOGLE SEARCH CONSOLE: search.google.com/search-console > add your site > submit  yourdomain/sitemap.xml > open "URL Inspection", paste your home page and click "Request indexing". Do the same for youtube-video-editor.html and social-media-video-editor.html.
+4. BING WEBMASTER TOOLS: bing.com/webmasters > import from Google Search Console. Bing also feeds ChatGPT search and Copilot.
+5. SAME NAME EVERYWHERE: use "Arham | YouTube and social media video editor" and the same photo on Upwork, LinkedIn, Instagram, YouTube and Behance. Link each profile to this website, and link this website back to them (Admin Panel > Contact & social links).
+6. YOUTUBE SHOWREEL: upload a showreel titled "YouTube Video Editor | Portfolio" with your website link in the first line of the description.
+7. REVIEWS: ask happy clients for written reviews on Upwork and Google. Keep adding real projects to the Portfolio.
+8. BACKLINKS: get listed on portfolio and freelancer directories, and ask clients you edit for to link to your site in their video descriptions.
+9. CHECK RESULTS: after 2 to 4 weeks open Search Console > Performance to see which searches bring visitors, then tell Claude which pages to strengthen.
+
+Honest note: nobody can guarantee position 1 for broad searches such as "video editor". Realistic first wins are "hire YouTube video editor", "freelance social media video editor", "Reels editor for hire" and your own name. Expect 3 to 6 months of steady work.

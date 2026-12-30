@@ -1,0 +1,4 @@
+# created automatically on the hosting server (never commit these)
+data/auth.json
+data/messages.json
+.DS_Store
